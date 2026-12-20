@@ -13,7 +13,7 @@ EE471 Mini Project 4. A Flutter version of the Mini Project 3 AI Image & Chat St
 
 ```powershell
 flutter pub get
-flutter run --dart-define=LOCAL_URL=http://192.168.1.100:5009 --dart-define=CLOUD_URL=http://YOUR_VM_IP:8000
+flutter run --dart-define=LOCAL_URL=http://192.168.1.100:5009 --dart-define=CLOUD_URL=http://ee471-mp4-cemirhan4.belgiumcentral.azurecontainer.io:8000
 ```
 
 Connect the phone and PC to the same Wi-Fi. Change both server URLs in the app's Settings.

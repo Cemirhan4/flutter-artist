@@ -61,7 +61,11 @@ class _StudioPageState extends State<StudioPage> {
     'LOCAL_URL',
     defaultValue: 'http://192.168.1.100:5009',
   );
-  String _cloud = const String.fromEnvironment('CLOUD_URL');
+  String _cloud = const String.fromEnvironment(
+    'CLOUD_URL',
+    defaultValue:
+        'http://ee471-mp4-cemirhan4.belgiumcentral.azurecontainer.io:8000',
+  );
   Uint8List? _original;
   Uint8List? _display;
   String? _resolution;
@@ -137,7 +141,9 @@ class _StudioPageState extends State<StudioPage> {
     final text = _message.text.trim();
     if (text.isEmpty || _busy) return;
     if (_listening) await _speech.stop();
-    final previous = List<Map<String, String>>.from(_history);
+    final previous = _history
+        .skip(_history.length > 6 ? _history.length - 6 : 0)
+        .toList();
     setState(() {
       _history.add({'role': 'user', 'content': text});
       _message.clear();
